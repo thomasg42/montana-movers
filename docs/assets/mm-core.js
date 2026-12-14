@@ -30,17 +30,25 @@
     return Object.prototype.hasOwnProperty.call(TYPE_LABELS, type) ? type : '';
   }
 
+  function fullName(v) {
+    var joined = [v.firstName, v.lastName].map(function (s) { return String(s || '').trim(); }).filter(Boolean).join(' ');
+    return joined || String(v.name || '').trim();
+  }
+
+  // Keys match the form's input names, so site.js can mark each box.
   function validate(v) {
     var errs = {};
-    if (!v.name || !String(v.name).trim()) errs.name = 'Add your name.';
+    if (!String(v.firstName || '').trim()) errs.firstName = 'Add your first name.';
+    if (!String(v.lastName || '').trim()) errs.lastName = 'Add your last name.';
+    if (!String(v.email || '').trim()) errs.email = 'Add your email.';
+    else if (!emailOk(v.email)) errs.email = 'That email does not look right.';
     if (!phoneOk(v.phone)) errs.phone = 'Add a phone number Kyle can call or text.';
-    if (!emailOk(v.email)) errs.email = 'That email does not look right.';
     return errs;
   }
 
   function message(v) {
     var lines = ['Free estimate request from the website'];
-    lines.push('Name: ' + String(v.name || '').trim());
+    lines.push('Name: ' + fullName(v));
     lines.push('Phone: ' + String(v.phone || '').trim());
     if (v.email) lines.push('Email: ' + String(v.email).trim());
     if (v.date) lines.push('Move date: ' + v.date);
@@ -55,7 +63,7 @@
 
   return {
     TYPE_LABELS: TYPE_LABELS,
-    phoneOk: phoneOk, emailOk: emailOk,
+    phoneOk: phoneOk, emailOk: emailOk, fullName: fullName,
     parseType: parseType, validate: validate, message: message, smsHref: smsHref,
   };
 });

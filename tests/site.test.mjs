@@ -33,7 +33,9 @@ function walk(dir) {
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 }
-const htmlFiles = walk(DOCS).filter((p) => p.endsWith('.html'));
+// Google's ownership files are plain text with an .html name, not pages.
+const ownership = new Set(SITE.googleVerification || []);
+const htmlFiles = walk(DOCS).filter((p) => p.endsWith('.html') && !ownership.has(relative(DOCS, p)));
 const pages = htmlFiles.map((file) => {
   const html = readFileSync(file, 'utf8');
   return { file, rel: relative(DOCS, file), html, document: linkedom ? parse(html).document : null };
@@ -227,8 +229,8 @@ test('free-estimate form contract', () => {
   const d = pages.find((p) => p.rel === 'free-estimate/index.html').document;
   const form = d.querySelector('form#estimate-form');
   assert.ok(form);
-  for (const n of ['name', 'phone']) assert.ok(form.querySelector(`[name="${n}"]`).hasAttribute('required'), `${n} required`);
-  for (const n of ['name', 'phone', 'email', 'details']) assert.ok(form.querySelector(`[name="${n}"]`).getAttribute('maxlength'), `${n} maxlength`);
+  for (const n of ['firstName', 'lastName', 'email', 'phone']) assert.ok(form.querySelector(`[name="${n}"]`).hasAttribute('required'), `${n} required`);
+  for (const n of ['firstName', 'lastName', 'email', 'phone']) assert.ok(form.querySelector(`[name="${n}"]`).getAttribute('maxlength'), `${n} maxlength`);
   const pat = form.querySelector('[name="phone"]').getAttribute('pattern');
   assert.doesNotThrow(() => new RegExp(`^(?:${pat})$`, 'v'));
   assert.ok(new RegExp(`^(?:${pat})$`, 'v').test('406-589-3946'));
@@ -237,21 +239,31 @@ test('free-estimate form contract', () => {
   assert.equal(form.querySelector('button').getAttribute('type'), 'submit');
   if (!SITE.leadEndpoint) assert.ok(!form.hasAttribute('action'), 'no endpoint: form must not post anywhere');
   else assert.equal(form.getAttribute('action'), SITE.leadEndpoint);
-  const types = [...form.querySelectorAll('[name="type"] option')].map((o) => o.value).filter(Boolean);
-  assert.deepEqual(types.sort(), [...liveServices().map((s) => s.id), 'unsure'].sort());
+  assert.equal(form.querySelector('input[type="hidden"][name="type"]').getAttribute('value'), '', 'move type rides along hidden, filled from a service page link');
+  const visible = [...form.querySelectorAll('input,select,textarea')]
+    .filter((el) => el.getAttribute('type') !== 'hidden' && !el.closest('.hp'))
+    .map((el) => el.getAttribute('name'));
+  assert.deepEqual(visible, ['firstName', 'lastName', 'email', 'phone'], 'four boxes, in order, nothing else');
 });
 
-test('validation refuses empty name/phone and bad email', () => {
-  const ok = { name: 'Sam', phone: '406-589-3946', email: '' };
+test('Google Search Console ownership file ships with every build', () => {
+  assert.ok((SITE.googleVerification || []).includes('googleba4a23bd00fc7fd6.html'), 'never drop Kyle\'s verification file');
+  for (const name of SITE.googleVerification) assert.equal(readFileSync(join(DOCS, name), 'utf8'), `google-site-verification: ${name}`);
+});
+
+test('validation refuses empty first name, last name, email, phone and a bad email', () => {
+  const ok = { firstName: 'Sam', lastName: 'Lee', phone: '406-589-3946', email: 'sam@example.com' };
   assert.deepEqual(Core.validate(ok), {});
   assert.ok(Core.validate({ ...ok, phone: 'abc' }).phone);
   assert.ok(Core.validate({ ...ok, email: 'not-an-email' }).email);
-  assert.deepEqual(Object.keys(Core.validate({})).sort(), ['name', 'phone']);
+  assert.ok(Core.validate({ ...ok, email: '' }).email);
+  assert.deepEqual(Object.keys(Core.validate({})).sort(), ['email', 'firstName', 'lastName', 'phone']);
+  assert.equal(Core.fullName({ firstName: ' Sam ', lastName: 'Lee ' }), 'Sam Lee');
 });
 
 test('the message Kyle receives has the move facts', () => {
-  const m = Core.message({ name: ' Sam ', phone: '406-589-3946', type: 'office', movingFrom: 'Bozeman', movingTo: 'Butte', details: 'Desks' });
-  for (const s of ['Sam', '406-589-3946', 'Office moves', 'Bozeman', 'Butte', 'Desks']) assert.ok(m.includes(s), s);
+  const m = Core.message({ firstName: ' Sam ', lastName: 'Lee', phone: '406-589-3946', email: 'sam@example.com', type: 'office' });
+  for (const s of ['Name: Sam Lee', '406-589-3946', 'sam@example.com', 'Office moves']) assert.ok(m.includes(s), s);
   assert.ok(Core.smsHref('+14065893946', m).startsWith('sms:+14065893946?&body='));
 });
 
@@ -288,7 +300,7 @@ function bootForm({ search = '', endpoint, fetchImpl } = {}) {
   const submit = () => form.dispatchEvent(new window.Event('submit', { cancelable: true }));
   return { document, form, fill, submit, calls };
 }
-const GOOD = { name: 'QA Probe', phone: '406-589-3946', details: 'Office desks' };
+const GOOD = { firstName: 'QA', lastName: 'Probe', email: 'qa@example.com', phone: '406-589-3946' };
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 test('form: prefills move type from a service page link', () => {
@@ -312,7 +324,8 @@ test('form: no endpoint hands the visitor a prefilled text to Kyle', () => {
   assert.equal(b.document.getElementById('form-handoff').hidden, false);
   const sms = b.document.getElementById('handoff-sms').getAttribute('href');
   assert.ok(sms.startsWith('sms:+14065893946?&body=') && decodeURIComponent(sms).includes('QA Probe'));
-  assert.equal(b.form.querySelector('[name="name"]').value, 'QA Probe');
+  assert.equal(b.form.querySelector('[name="firstName"]').value, 'QA');
+  assert.equal(b.form.querySelector('[name="lastName"]').value, 'Probe');
 });
 
 test('form: with an endpoint, success shows thanks; double submit posts once', async () => {
@@ -321,7 +334,9 @@ test('form: with an endpoint, success shows thanks; double submit posts once', a
   b.submit(); b.submit();
   await tick();
   assert.equal(b.calls.length, 1);
-  assert.equal(JSON.parse(b.calls[0].opts.body).name, 'QA Probe');
+  const sent = JSON.parse(b.calls[0].opts.body);
+  assert.equal(sent.name, 'QA Probe', 'the workflow still gets one full name');
+  assert.deepEqual([sent.firstName, sent.lastName, sent.email, sent.phone], ['QA', 'Probe', 'qa@example.com', '406-589-3946']);
   assert.equal(b.document.getElementById('form-thanks').hidden, false);
 });
 
@@ -332,7 +347,7 @@ test('form: a 500 from the backend shows the error and keeps every value', async
   await tick(); await tick();
   assert.equal(b.document.getElementById('form-thanks').hidden, true);
   assert.equal(b.document.getElementById('form-error').hidden, false);
-  assert.equal(b.form.querySelector('[name="details"]').value, 'Office desks');
+  assert.equal(b.form.querySelector('[name="email"]').value, 'qa@example.com');
   assert.equal(b.form.querySelector('button[type="submit"]').disabled, false);
   const sms = b.document.getElementById('error-sms').getAttribute('href');
   assert.ok(sms.startsWith('sms:+14065893946?&body=') && decodeURIComponent(sms).includes('QA Probe'));
@@ -357,7 +372,7 @@ test('form: built leadEndpoint path posts there on success and 500', async () =>
   await tick(); await tick();
   assert.equal(bad.calls[0].url, SITE.leadEndpoint);
   assert.equal(bad.document.getElementById('form-error').hidden, false);
-  assert.equal(bad.form.querySelector('[name="name"]').value, 'QA Probe');
+  assert.equal(bad.form.querySelector('[name="lastName"]').value, 'Probe');
 
   const twice = bootForm({ endpoint: SITE.leadEndpoint });
   twice.fill(GOOD);

@@ -80,6 +80,7 @@ writeFileSync(join(OUT, 'robots.txt'), SITE.launched
 
 writeFileSync(join(OUT, '.nojekyll'), '');
 if (SITE.customDomain) writeFileSync(join(OUT, 'CNAME'), `${SITE.customDomain}\n`);
+for (const name of SITE.googleVerification || []) writeFileSync(join(OUT, name), `google-site-verification: ${name}`);
 
 const live = liveServices(SITE).map((s) => s.slug).join(', ');
 console.log(`Built ${PAGES.length} pages into ${OUT} (${SITE.launched ? 'LAUNCHED' : 'preview, noindex'}). Services: ${live || '(none)'}.${useTestClip ? ' TEST CLIP loaded.' : ''}`);

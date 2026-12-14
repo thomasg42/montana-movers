@@ -18,11 +18,16 @@ export const SITE = {
   country: 'US',
   areaPhrase: 'Bozeman and nearby towns',
 
-  // Email-only lead webhook. Unpublished until Thomas approves. Not speed-to-lead.
+  // Email-only lead webhook, LIVE since 2026-10-17: n8n Du2pKqqFsHdrX98F emails Kyle. Not speed-to-lead.
+  // It needs name (first + last, joined by site.js) and a 10-15 digit phone.
   leadEndpoint: 'https://tggai.app.n8n.cloud/webhook/montana-movers-lead',
 
-  updated: '2026-10-17',
-  assetVersion: '20261018-unique-scenes-v3',
+  // Google Search Console ownership files. build.mjs writes each into docs/ on every build.
+  // Never remove one: that un-verifies Kyle's Search Console account.
+  googleVerification: ['googleba4a23bd00fc7fd6.html'],
+
+  updated: '2026-12-13',
+  assetVersion: '20261213-four-fields',
 
   hero: {
     duration: 12,

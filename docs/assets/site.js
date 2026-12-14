@@ -228,18 +228,15 @@
     var preType = Core.parseType(window.location.search);
     if (preType && !f('type').value) f('type').value = preType;
 
-    var d = new Date();
-    if (f('date')) f('date').min = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-
+    // Four boxes. The workflow still gets one full name, so Kyle's email is unchanged.
     var values = function () {
-      return {
-        name: f('name').value, phone: f('phone').value, email: f('email').value,
-        date: f('date') ? f('date').value : '',
-        movingFrom: f('movingFrom') ? f('movingFrom').value : '',
-        movingTo: f('movingTo') ? f('movingTo').value : '',
+      var v = {
+        firstName: f('firstName').value, lastName: f('lastName').value,
+        email: f('email').value, phone: f('phone').value,
         type: f('type') ? f('type').value : '',
-        details: f('details') ? f('details').value : '',
       };
+      v.name = Core.fullName(v);
+      return v;
     };
 
     var clearErrors = function () {

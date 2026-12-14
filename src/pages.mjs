@@ -263,16 +263,12 @@ const estimate = {
   body: (ctx) => {
     const { SITE, esc } = ctx;
     const endpoint = SITE.leadEndpoint;
-    const typeOptions = [
-      ...ctx.services.map((s) => `<option value="${s.id}">${s.name}</option>`),
-      '<option value="unsure">Not sure</option>',
-    ].join('');
     return `${crumbs(ctx, 'Free estimate')}
 <section class="reserve-hero">
   <div class="wrap">
     <p class="kicker">Free estimate</p>
     <h1>Get a Free Estimate</h1>
-    <p class="lead">Tell Kyle what you know so far. Your name and phone are enough to start; add your date and addresses if you have them.</p>
+    <p class="lead">Leave your name, email and phone. Kyle calls or texts you back about your move.</p>
   </div>
 </section>
 <section class="section section-paper section-tight">
@@ -280,41 +276,23 @@ const estimate = {
     <div class="form-card">
       <form id="estimate-form" class="reserve-form" method="post"${endpoint ? ` action="${esc(endpoint)}"` : ''} novalidate data-endpoint="${esc(endpoint)}">
         <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" type="text" name="company" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="type" value="">
         <div class="field">
-          <label for="f-name">Name <b aria-hidden="true">*</b></label>
-          <input id="f-name" type="text" name="name" required maxlength="80" autocomplete="name">
+          <label for="f-first">First name <b aria-hidden="true">*</b></label>
+          <input id="f-first" type="text" name="firstName" required maxlength="40" autocomplete="given-name" autocapitalize="words">
+        </div>
+        <div class="field">
+          <label for="f-last">Last name <b aria-hidden="true">*</b></label>
+          <input id="f-last" type="text" name="lastName" required maxlength="40" autocomplete="family-name" autocapitalize="words">
+        </div>
+        <div class="field">
+          <label for="f-email">Email <b aria-hidden="true">*</b></label>
+          <input id="f-email" type="email" name="email" required maxlength="120" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
         </div>
         <div class="field">
           <label for="f-phone">Phone <b aria-hidden="true">*</b></label>
           <input id="f-phone" type="tel" name="phone" required maxlength="20" pattern="[0-9\\s\\(\\)\\.\\+\\-]{10,20}" inputmode="tel" autocomplete="tel" aria-describedby="f-phone-hint">
           <small id="f-phone-hint">Kyle calls or texts this number.</small>
-        </div>
-        <div class="field">
-          <label for="f-email">Email <span class="opt">(optional)</span></label>
-          <input id="f-email" type="email" name="email" maxlength="120" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="f-date">Move date <span class="opt">(optional)</span></label>
-          <input id="f-date" type="date" name="date">
-        </div>
-        <div class="field">
-          <label for="f-from">Moving from <span class="opt">(optional)</span></label>
-          <input id="f-from" type="text" name="movingFrom" maxlength="120" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="f-to">Moving to <span class="opt">(optional)</span></label>
-          <input id="f-to" type="text" name="movingTo" maxlength="120" autocomplete="off">
-        </div>
-        <div class="field full">
-          <label for="f-type">Move type</label>
-          <select id="f-type" name="type">
-            <option value="">Choose one</option>
-            ${typeOptions}
-          </select>
-        </div>
-        <div class="field full">
-          <label for="f-details">Details <span class="opt">(optional)</span></label>
-          <textarea id="f-details" name="details" maxlength="2000" rows="5" placeholder="Stairs, a piano, a date that cannot move."></textarea>
         </div>
         <div class="field full">
           <button class="btn btn-yellow btn-lg btn-block" type="submit"><span>Send to Kyle</span></button>

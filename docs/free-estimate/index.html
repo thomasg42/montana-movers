@@ -8,18 +8,18 @@
 <link rel="canonical" href="https://montanamoversmt.com/free-estimate/">
 <meta name="theme-color" content="#16191E">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="../assets/favicon.png?v=20261018-unique-scenes-v3" type="image/png">
+<link rel="icon" href="../assets/favicon.png?v=20261213-four-fields" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../assets/site.css?v=20261018-unique-scenes-v3">
+<link rel="stylesheet" href="../assets/site.css?v=20261213-four-fields">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Montana Movers">
 <meta property="og:title" content="Free Moving Estimate | Montana Movers, Bozeman">
 <meta property="og:description" content="Get a free moving estimate from Montana Movers in Bozeman, MT. Tell Kyle the date and both addresses, or call 406-589-3946.">
 <meta property="og:url" content="https://montanamoversmt.com/free-estimate/">
-<meta property="og:image" content="https://montanamoversmt.com/assets/og-image.png?v=20261018-unique-scenes-v3">
+<meta property="og:image" content="https://montanamoversmt.com/assets/og-image.png?v=20261213-four-fields">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Montana Movers. Bozeman, MT. We move anywhere, anytime. Free estimate: 406-589-3946. Illustrative white truck and mountain landscape.">
@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Moving Estimate | Montana Movers, Bozeman">
 <meta name="twitter:description" content="Get a free moving estimate from Montana Movers in Bozeman, MT. Tell Kyle the date and both addresses, or call 406-589-3946.">
-<meta name="twitter:image" content="https://montanamoversmt.com/assets/og-image.png?v=20261018-unique-scenes-v3">
+<meta name="twitter:image" content="https://montanamoversmt.com/assets/og-image.png?v=20261213-four-fields">
 <meta name="geo.region" content="US-MT">
 <meta name="geo.placename" content="Bozeman">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","@id":"https://montanamoversmt.com/#business","name":"Montana Movers","url":"https://montanamoversmt.com/","telephone":"+1-406-589-3946","logo":"https://montanamoversmt.com/assets/brand/montana-movers-logo.jpg","image":"https://montanamoversmt.com/assets/hero/mm-hero-end-16x9.jpg","slogan":"We move anywhere, anytime.","address":{"@type":"PostalAddress","addressLocality":"Bozeman","addressRegion":"MT","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Bozeman"},{"@type":"State","name":"Montana"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Moving services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Home moves","url":"https://montanamoversmt.com/home-moving/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Apartment moves","url":"https://montanamoversmt.com/apartment-moving/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Office moves","url":"https://montanamoversmt.com/office-moving/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Long-distance moves","url":"https://montanamoversmt.com/long-distance-moving/"}}]}}</script>
@@ -62,7 +62,7 @@
 <header class="site-header" data-header>
   <div class="wrap header-inner">
     <a class="brand" href="../" aria-label="Montana Movers, home">
-      <img class="brand-logo" src="../assets/brand/montana-movers-logo.jpg?v=20261018-unique-scenes-v3" alt="Montana Movers" width="400" height="288" decoding="async">
+      <img class="brand-logo" src="../assets/brand/montana-movers-logo.jpg?v=20261213-four-fields" alt="Montana Movers" width="400" height="288" decoding="async">
     </a>
     <nav class="nav" aria-label="Main">
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu"><span class="bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span></button>
@@ -82,7 +82,7 @@
   <div class="wrap">
     <p class="kicker">Free estimate</p>
     <h1>Get a Free Estimate</h1>
-    <p class="lead">Tell Kyle what you know so far. Your name and phone are enough to start; add your date and addresses if you have them.</p>
+    <p class="lead">Leave your name, email and phone. Kyle calls or texts you back about your move.</p>
   </div>
 </section>
 <section class="section section-paper section-tight">
@@ -90,41 +90,23 @@
     <div class="form-card">
       <form id="estimate-form" class="reserve-form" method="post" action="https://tggai.app.n8n.cloud/webhook/montana-movers-lead" novalidate data-endpoint="https://tggai.app.n8n.cloud/webhook/montana-movers-lead">
         <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" type="text" name="company" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="type" value="">
         <div class="field">
-          <label for="f-name">Name <b aria-hidden="true">*</b></label>
-          <input id="f-name" type="text" name="name" required maxlength="80" autocomplete="name">
+          <label for="f-first">First name <b aria-hidden="true">*</b></label>
+          <input id="f-first" type="text" name="firstName" required maxlength="40" autocomplete="given-name" autocapitalize="words">
+        </div>
+        <div class="field">
+          <label for="f-last">Last name <b aria-hidden="true">*</b></label>
+          <input id="f-last" type="text" name="lastName" required maxlength="40" autocomplete="family-name" autocapitalize="words">
+        </div>
+        <div class="field">
+          <label for="f-email">Email <b aria-hidden="true">*</b></label>
+          <input id="f-email" type="email" name="email" required maxlength="120" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false">
         </div>
         <div class="field">
           <label for="f-phone">Phone <b aria-hidden="true">*</b></label>
           <input id="f-phone" type="tel" name="phone" required maxlength="20" pattern="[0-9\s\(\)\.\+\-]{10,20}" inputmode="tel" autocomplete="tel" aria-describedby="f-phone-hint">
           <small id="f-phone-hint">Kyle calls or texts this number.</small>
-        </div>
-        <div class="field">
-          <label for="f-email">Email <span class="opt">(optional)</span></label>
-          <input id="f-email" type="email" name="email" maxlength="120" autocomplete="email">
-        </div>
-        <div class="field">
-          <label for="f-date">Move date <span class="opt">(optional)</span></label>
-          <input id="f-date" type="date" name="date">
-        </div>
-        <div class="field">
-          <label for="f-from">Moving from <span class="opt">(optional)</span></label>
-          <input id="f-from" type="text" name="movingFrom" maxlength="120" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="f-to">Moving to <span class="opt">(optional)</span></label>
-          <input id="f-to" type="text" name="movingTo" maxlength="120" autocomplete="off">
-        </div>
-        <div class="field full">
-          <label for="f-type">Move type</label>
-          <select id="f-type" name="type">
-            <option value="">Choose one</option>
-            <option value="home">Home moves</option><option value="apartment">Apartment moves</option><option value="office">Office moves</option><option value="long-distance">Long-distance moves</option><option value="unsure">Not sure</option>
-          </select>
-        </div>
-        <div class="field full">
-          <label for="f-details">Details <span class="opt">(optional)</span></label>
-          <textarea id="f-details" name="details" maxlength="2000" rows="5" placeholder="Stairs, a piano, a date that cannot move."></textarea>
         </div>
         <div class="field full">
           <button class="btn btn-yellow btn-lg btn-block" type="submit"><span>Send to Kyle</span></button>
@@ -150,7 +132,7 @@
       </div>
     </div>
     <aside class="reserve-side">
-      <figure class="estimate-photo"><img src="../assets/photos/unique/wrap.webp?v=20261018-unique-scenes-v3" alt="Illustrative protective stretch wrap, padded furniture and moving boxes." width="1200" height="800" loading="lazy"><figcaption>Illustrative scene.</figcaption></figure>
+      <figure class="estimate-photo"><img src="../assets/photos/unique/wrap.webp?v=20261213-four-fields" alt="Illustrative protective stretch wrap, padded furniture and moving boxes." width="1200" height="800" loading="lazy"><figcaption>Illustrative scene.</figcaption></figure>
       <div class="side-card">
         <h2 class="side-h">Got a question first?</h2>
         <a class="side-link" href="tel:+14065893946"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg><span><b>Call Kyle</b>406-589-3946</span></a>
@@ -170,7 +152,7 @@
   <div class="footer-body">
     <div class="wrap footer-grid">
       <div class="footer-brand">
-        <a class="brand brand-footer" href="../" aria-label="Montana Movers, home"><img class="brand-logo" src="../assets/brand/montana-movers-logo.jpg?v=20261018-unique-scenes-v3" alt="Montana Movers" width="400" height="288" decoding="async"></a>
+        <a class="brand brand-footer" href="../" aria-label="Montana Movers, home"><img class="brand-logo" src="../assets/brand/montana-movers-logo.jpg?v=20261213-four-fields" alt="Montana Movers" width="400" height="288" decoding="async"></a>
         <p class="footer-tagline">We move anywhere, anytime.</p>
       </div>
       <div>
@@ -206,9 +188,9 @@
   <a href="sms:+14065893946"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chat"></use></svg><span>Text</span></a>
   <a class="mb-primary" href="../free-estimate/"><span>Free estimate</span></a>
 </div>
-<script src="../assets/config.js?v=20261018-unique-scenes-v3"></script>
-<script src="../assets/mm-core.js?v=20261018-unique-scenes-v3"></script>
-<script src="../assets/site.js?v=20261018-unique-scenes-v3" defer></script>
-<script src="../assets/fg-collect.js?v=20261018-unique-scenes-v3" data-business="montana-movers" defer></script>
+<script src="../assets/config.js?v=20261213-four-fields"></script>
+<script src="../assets/mm-core.js?v=20261213-four-fields"></script>
+<script src="../assets/site.js?v=20261213-four-fields" defer></script>
+<script src="../assets/fg-collect.js?v=20261213-four-fields" data-business="montana-movers" defer></script>
 </body>
 </html>
